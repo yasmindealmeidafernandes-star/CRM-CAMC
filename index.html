@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM CAMC - Atendimento ao Cliente</title>
+    <link rel="stylesheet" href="../style.css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>CRM CAMC</h1>
+    <p>Sistema de Gerenciamento de Relacionamento com Clientes</p>
+</header>
+
+<nav>
+    <button onclick="mostrarSecao('clientes')">Clientes</button>
+    <button onclick="mostrarSecao('produtos')">Produtos</button>
+    <button onclick="mostrarSecao('compras')">Histórico de Compras</button>
+    <button onclick="mostrarSecao('atendimentos')">Atendimentos</button>
+    <button onclick="mostrarSecao('reclamacoes')">Reclamações</button>
+    <button onclick="mostrarSecao('avaliacoes')">Avaliações</button>
+</nav>
+
+<main>
+
+    <!-- CLIENTES -->
+    <section id="clientes" class="secao">
+        <h2>Cadastro de Clientes</h2>
+
+        <form id="formClientes">
+            <input type="text" id="nomeCliente" placeholder="Nome completo" required>
+            <input type="tel" id="telefoneCliente" placeholder="Telefone" required>
+            <input type="email" id="emailCliente" placeholder="E-mail">
+            <input type="text" id="enderecoCliente" placeholder="Endereço">
+            <button type="submit">Cadastrar Cliente</button>
+        </form>
+
+        <h3>Clientes cadastrados</h3>
+        <div id="listaClientes"></div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="secao" hidden>
+        <h2>Cadastro de Produtos</h2>
+
+        <form id="formProdutos">
+            <input type="text" id="nomeProduto" placeholder="Nome do produto" required>
+            <input type="text" id="codigoProduto" placeholder="Código do produto">
+            <input type="number" id="precoProduto" placeholder="Preço" step="0.01" min="0" required>
+            <input type="number" id="estoqueProduto" placeholder="Quantidade em estoque" min="0" required>
+            <button type="submit">Cadastrar Produto</button>
+        </form>
+
+        <h3>Produtos cadastrados</h3>
+        <div id="listaProdutos"></div>
+    </section>
+
+    <!-- COMPRAS -->
+    <section id="compras" class="secao" hidden>
+        <h2>Histórico de Compras</h2>
+
+        <form id="formCompras">
+            <input type="text" id="clienteCompra" placeholder="Nome do cliente" required>
+            <input type="text" id="produtoCompra" placeholder="Produto comprado" required>
+            <input type="number" id="quantidadeCompra" placeholder="Quantidade" min="1" required>
+            <input type="number" id="valorCompra" placeholder="Valor total" step="0.01" min="0" required>
+            <input type="date" id="dataCompra" required>
+            <button type="submit">Registrar Compra</button>
+        </form>
+
+        <h3>Compras registradas</h3>
+        <div id="listaCompras"></div>
+    </section>
+
+    <!-- ATENDIMENTOS -->
+    <section id="atendimentos" class="secao" hidden>
+        <h2>Registro de Atendimentos</h2>
+
+        <form id="formAtendimentos">
+            <input type="text" id="clienteAtendimento" placeholder="Nome do cliente" required>
+
+            <select id="tipoAtendimento" required>
+                <option value="">Tipo de atendimento</option>
+                <option value="Presencial">Presencial</option>
+                <option value="Telefone">Telefone</option>
+                <option value="E-mail">E-mail</option>
+                <option value="WhatsApp">WhatsApp</option>
+            </select>
+
+            <textarea id="descricaoAtendimento" placeholder="Descrição do atendimento" required></textarea>
+
+            <select id="statusAtendimento" required>
+                <option value="">Status</option>
+                <option value="Em andamento">Em andamento</option>
+                <option value="Concluído">Concluído</option>
+                <option value="Pendente">Pendente</option>
+            </select>
+
+            <button type="submit">Registrar Atendimento</button>
+        </form>
+
+        <h3>Atendimentos registrados</h3>
+        <div id="listaAtendimentos"></div>
+    </section>
+
+    <!-- RECLAMAÇÕES -->
+    <section id="reclamacoes" class="secao" hidden>
+        <h2>Registro de Reclamações</h2>
+
+        <form id="formReclamacoes">
+            <input type="text" id="clienteReclamacao" placeholder="Nome do cliente" required>
+            <input type="text" id="assuntoReclamacao" placeholder="Assunto da reclamação" required>
+
+            <textarea id="descricaoReclamacao" placeholder="Descrição da reclamação" required></textarea>
+
+            <select id="statusReclamacao" required>
+                <option value="">Status</option>
+                <option value="Aberta">Aberta</option>
+                <option value="Em análise">Em análise</option>
+                <option value="Resolvida">Resolvida</option>
+            </select>
+
+            <button type="submit">Registrar Reclamação</button>
+        </form>
+
+        <h3>Reclamações registradas</h3>
+        <div id="listaReclamacoes"></div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section id="avaliacoes" class="secao" hidden>
+        <h2>Avaliação dos Clientes</h2>
+
+        <form id="formAvaliacoes">
+            <input type="text" id="clienteAvaliacao" placeholder="Nome do cliente" required>
+            <input type="text" id="produtoAvaliacao" placeholder="Nome do produto" required>
+
+            <select id="notaAvaliacao" required>
+                <option value="">Selecione uma nota</option>
+                <option value="1">1 - Ruim</option>
+                <option value="2">2 - Regular</option>
+                <option value="3">3 - Bom</option>
+                <option value="4">4 - Muito bom</option>
+                <option value="5">5 - Excelente</option>
+            </select>
+
+            <textarea id="comentarioAvaliacao" placeholder="Comentário"></textarea>
+
+            <button type="submit">Enviar Avaliação</button>
+        </form>
+
+        <h3>Avaliações registradas</h3>
+        <div id="listaAvaliacoes"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>CRM CAMC - Sistema de Atendimento ao Cliente</p>
+</footer>
+
+<script src="../script.js/script.js"></script>
+
+</body>
+</html>
